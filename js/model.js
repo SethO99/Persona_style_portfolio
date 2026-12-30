@@ -5,10 +5,10 @@
 
 const Model = {
 
-  githubUser: "Numal400",
+  githubUser: "SethO99",
 
   // Where the contact form delivers (via formsubmit.co relay)
-  contactEmail: "numaldas500@gmail.com",
+  contactEmail: "obengseth21@gmail.com",
 
   // App state (read/written by the Controller, displayed by the View)
   state: {
@@ -21,87 +21,90 @@ const Model = {
   // ---- Featured projects (hand-written, shown above the GitHub feed) ----
   featured: [
     {
-      title: "7th SEMESTER PROJECT",
-      tag: "Live App", color: "#3dc8ff", live: true,
-      url: "https://github.com/Numal400/7th_Semester_Project.git", cta: "View on GitHub →",
-      img: "assets/projects/bsl.png",
-      desc: "PROJECT FOR ECE",
-    },
-    {
-      title: "OSCILLOSCOPE",
-      tag: "NLP", color: "#0064e6",
-      url: "https://github.com/Numal400/oscilloscope.git",
+      title: "SHOWER RUN",
+      tag: "JavaScript", color: "#5c5af1", live: true,
+      url: "https://github.com",
       cta: "View on GitHub →",
-      img: "assets/projects/steam.png",
-      desc: "Code for digital Oscilloscope on Raspberry Pi5",
+      img: "assets/projects/ShowerRun.png",
+      desc: "Interactive browser-based game and web experience built with JavaScript, HTML, and CSS.",
     },
     {
-      title: "IMPORTANT PAGE",
-      tag: "Security", color: "#f1e05a",
-      url: "https://github.com/Numal400/ImportantByNumal-page.git", cta: "View on GitHub →",
-      img: "assets/projects/downloadguard.png",
-      desc: "Just a page",
+      title: "PIZZA SHOP SIM",
+      tag: "Java", color: "#b07219",
+      url: "https://github.com",
+      cta: "View on GitHub →",
+      img: "assets/projects/Pizza-Shop-Sim.png",
+      desc: "Object-oriented shop simulation game implementing order queues, state management, and game logic in Java.",
+    },
+    {
+      title: "FLAPPY CLONE",
+      tag: "Java", color: "#b07219",
+      url: "https://github.com",
+      cta: "View on GitHub →",
+      img: "assets/projects/FLAPPY_CLONE.png",
+      desc: "Arcade physics and collision-detection clone built from scratch in Java.",
+    },
+    {
+      title: "SNAKE",
+      tag: "Python", color: "#3572A5",
+      url: "https://github.com",
+      cta: "View on GitHub →",
+      img: "assets/projects/SNAKE.png",
+      desc: "Classic arcade Snake implementation in Python focusing on game loops, grid coordinates, and input handling.",
     },
   ],
 
-  // Repos already shown in "featured" get hidden from the GitHub feed
+  // Repos already shown in "featured" get hidden from the automatic GitHub feed below
   featuredRepoNames: [
-    "7th SEMESTER PROJECT",
-    "OSCILLOSCOPE",
-    "IMPORTANT PAGE",
+    "ShowerRun",
+    "Pizza-Shop-Sim",
+    "FLAPPY_CLONE",
+    "SNAKE",
   ],
 
   // Shown if the GitHub API can't be reached
   fallbackRepos: [
     {
-      name: "crime-analysis-montgomery-county", language: "Jupyter Notebook", stargazers_count: 0,
-      html_url: "https://github.com/Omicron69/crime-analysis-montgomery-county",
-      description: "Ten years of Montgomery County crime data, taken from a messy 90 MB government CSV to ten answered analytical questions, geospatial hotspot maps and a district safety ranking.",
+      name: "GameCraftersGame1", language: "C++", stargazers_count: 0,
+      html_url: "https://github.com",
+      description: "Collaborative game development project built with the Game Crafters club.",
     },
     {
-      name: "asthma-worsening-prediction", language: "MATLAB", stargazers_count: 0,
-      html_url: "https://github.com/Omicron69/asthma-worsening-prediction",
-      description: "Predicting worsening asthma symptoms from NHS primary-care data with SQL and MATLAB, following CRISP-DM. Compares four models on a heavily imbalanced clinical dataset.",
-    },
-    {
-      name: "Chronic-Kideney-Disease-Analyzer", language: "PHP", stargazers_count: 0,
-      html_url: "https://github.com/Omicron69/Chronic-Kideney-Disease-Analyzer",
-      description: "A healthcare tracking web app. I led the front-end and requirements analysis in a multidisciplinary team, and our solution improved patient diagnostics by 25%.",
-    },
-    {
-      name: "MSc-Washington-Crime-Analysis-with-Pandas", language: "Jupyter Notebook", stargazers_count: 0,
-      html_url: "https://github.com/Omicron69/MSc-Washington-Crime-Analysis-with-Pandas",
-      description: "Crime trend analysis of Washington D.C. public data. Reproducible Pandas notebooks with visual summaries written for people who do not code.",
+      name: "FirstGame", language: "C++", stargazers_count: 0,
+      html_url: "https://github.com",
+      description: "Foundational game programming prototype exploring 2D rendering, sprites, and movement mechanics.",
     },
   ],
 
   // Optional thumbnail overrides: repo name → image path.
   // Anything not listed is looked up at assets/projects/<RepoName>.png
   projectImages: {
-    // "DownloadGuard": "assets/projects/downloadguard.png",
+    // "GameCraftersGame1": "assets/projects/gamecrafters.png",
   },
 
   langColors: {
     JavaScript: "#5c5af1", TypeScript: "#3178c6", Python: "#3572A5",
     PHP: "#4F5D95", CSS: "#663399", HTML: "#e34c26",
-    "Jupyter Notebook": "#DA5B0B", MATLAB: "#e16737", Java: "#b07219", C: "#555", "C++": "#f34b7d",
+    "Jupyter Notebook": "#DA5B0B", MATLAB: "#e16737", Java: "#b07219",
+    C: "#555", "C++": "#f34b7d", R: "#276DC3",
   },
 
   // ---- Skills screen ----
   skills: [
-    { group: "AI · ML", items: [
-      ["Python · Java · C++", 50], ["Chat GPT", 88],
-      ["Gemini", 86], ["Meshy AI", 85],
-      ["NLP & Transformers", 82], ["MediaPipe", 86],
+    { group: "Programming Languages", items: [
+      ["C++", 82], ["Python", 85],
+      ["Java", 80], ["JavaScript · HTML · CSS", 78],
+      ["R", 75],
     ]},
-    { group: "Cloud & Engineering", items: [
-      ["Git & GitHub", 88], ["Azure", 74],
-      ["Multisim", 76], ["LT Spice", 80],
-      ["Raspberry", 90], ["Bash · PowerShell", 67],
-      ["Proteus · Blender", 60],
+    { group: "CS & Data Analytics", items: [
+      ["Data Structures & Algorithms", 84], ["Object-Oriented Programming", 86],
+      ["Computer Architecture", 78], ["Data Visualization (Matplotlib)", 82],
+      ["Linear Algebra & Statistics", 80],
     ]},
-    { group: "Spoken Languages", items: [
-      ["English · Assamese · Hindi", 100], ["Japanese (JLPT N4)", 62], ["Russian", 30],
+    { group: "Tools & Product Workflow", items: [
+      ["Git & GitHub", 88], ["VS Code · macOS CLI", 86],
+      ["Game Development & Prototyping", 82], ["Agile & Iterative Sprints", 85],
+      ["Technical Documentation", 84],
     ]},
   ],
 

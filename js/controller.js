@@ -8,13 +8,38 @@ const Controller = {
   audioUnlocked: false,
 
   init() {
-  View.init();
-  this.bindMenu();
-  this.bindKeyboard();
-  this.bindAudioUnlock();
-  this.bindAudioButton();
-  this.bindContactForm();
-},
+    View.init();
+    this.applyRoleResume();
+    this.bindMenu();
+    this.bindKeyboard();
+    this.bindAudioUnlock();
+    this.bindAudioButton();
+    this.bindContactForm();
+  },
+
+  /* ---------- Role-based resume switcher (?role=pm or ?role=swe) ---------- */
+  applyRoleResume() {
+    const params = new URLSearchParams(window.location.search);
+    const role = params.get("role")?.toLowerCase();
+
+    const resumes = {
+      pm: {
+        file: "assets/Resumes/SethObengPM_resume.pdf",
+        download: "Seth_Obeng_PM_Resume.pdf",
+      },
+      swe: {
+        file: "assets/Resumes/SethObengnewresumeSWE.pdf",
+        download: "Seth_Obeng_SWE_Resume.pdf",
+      },
+    };
+
+    const selected = resumes[role] || resumes.pm;
+
+    document.querySelectorAll("a[download]").forEach(link => {
+      link.href = selected.file;
+      link.setAttribute("download", selected.download);
+    });
+  },
 
   /* ---------- Contact form (relayed via formsubmit.co, mailto fallback) ---------- */
   bindContactForm() {
@@ -61,12 +86,12 @@ const Controller = {
   },
 
   /* ---------- Navigation ---------- */
-goTo(screen) { 
-  if (this.transitioning || screen === Model.state.screen) return; 
-  this.transitioning = true; 
-  this.play(); 
+  goTo(screen) {
+    if (this.transitioning || screen === Model.state.screen) return;
+    this.transitioning = true;
+    this.play();
 
-  View.wipe( 
+    View.wipe(
       () => {                       // mid-wipe: swap screens while covered
         Model.state.screen = screen;
         View.showScreen(screen);
@@ -110,22 +135,23 @@ goTo(screen) {
     if (this.audioUnlocked) View.playSelect();
   },
 
- bindAudioUnlock() {
-  const unlock = () => {
-    this.audioUnlocked = true;
+  bindAudioUnlock() {
+    const unlock = () => {
+      this.audioUnlocked = true;
 
-    const video = document.getElementById("home-video");
+      const video = document.getElementById("home-video");
 
-    if (video) {
-      video.muted = false;
-      video.volume = 0.5;
-      video.play().catch(() => {});
-    }
-  };
+      if (video) {
+        video.muted = false;
+        video.volume = 0.5;
+        video.play().catch(() => {});
+      }
+    };
 
-  addEventListener("pointerdown", unlock, { once: true, capture: true });
-  addEventListener("keydown", unlock, { once: true, capture: true });
-},
+    addEventListener("pointerdown", unlock, { once: true, capture: true });
+    addEventListener("keydown", unlock, { once: true, capture: true });
+  },
+
   bindAudioButton() {
     const button = document.getElementById("audio-toggle");
     const video = document.getElementById("home-video");
